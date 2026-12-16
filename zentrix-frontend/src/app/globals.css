@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --blueberry-void: #1c2459;
+  --lemon-glitch: #d8f04a;
+  --atomic-orange: #ff7138;
+  --ice-cream-blue: #ccecff;
+  --background: #f4f7ff;
+  --foreground: #1c2459;
+  --surface: #ffffff;
+  --muted: #59617f;
+  --line: #dce5f5;
+  --accent: var(--blueberry-void);
+  --accent-dark: #121940;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection { background: var(--lemon-glitch); color: var(--blueberry-void); }
+
+:focus-visible {
+  outline: 3px solid var(--lemon-glitch);
+  outline-offset: 3px;
+}
+
+/* Keep the marketplace palette consistent across existing feature screens. */
+[class*="bg-[#1F2421]"],
+[class*="bg-[#14A800]"],
+[class*="bg-[#16834B]"],
+[class*="bg-[#17365D]"],
+[class*="bg-[#14264A]"] {
+  background-color: var(--blueberry-void) !important;
+}
+
+[class*="hover:bg-[#108A00]"]:hover,
+[class*="hover:bg-[#10683B]"]:hover,
+[class*="hover:bg-[#203B68]"]:hover,
+[class*="hover:bg-[#203B69]"]:hover,
+[class*="hover:bg-[#35382F]"]:hover,
+[class*="hover:bg-[#1B3152]"]:hover {
+  background-color: var(--accent-dark) !important;
+}
+
+/* Light surfaces and badges use ice blue; white remains the main card surface. */
+[class*="bg-[#F7F8F7]"],
+[class*="bg-[#F5F7F5]"],
+[class*="bg-[#EEF3F9]"],
+[class*="bg-[#EAF6E9]"],
+[class*="bg-[#E7F5E6]"],
+[class*="bg-[#E5F2ED]"] {
+  background-color: #eaf6ff !important;
+}
+
+/* Small progress fills and selected navigation get the lemon accent. */
+[class*="h-full"][class*="bg-[#14A800]"],
+[class*="bg-[#D8F04A]"] {
+  background-color: var(--lemon-glitch) !important;
+}
+
+[class*="border-b-2"][class*="border-[#14A800]"] {
+  border-color: var(--lemon-glitch) !important;
+}
+
+[class*="text-[#1F2421]"],
+[class*="text-[#17231D]"] {
+  color: var(--foreground) !important;
+}
+
+[class*="text-[#14A800]"],
+[class*="text-[#108A00]"],
+[class*="text-[#16834B]"],
+[class*="text-[#17365D]"] {
+  color: var(--blueberry-void) !important;
+}
+
+/* Lime stays legible as a highlight on blueberry hero panels. */
+[class*="bg-[#1F2421]"] [class*="text-[#14A800]"],
+[class*="bg-[#1F2421]"] [class*="text-[#108A00]"] {
+  color: var(--lemon-glitch) !important;
+}
+
+[class*="border-[#14A800]"],
+[class*="border-[#16834B]"] {
+  border-color: var(--accent) !important;
+}
+
+/* Orange is reserved for alerts and small, high-attention details. */
+[class*="bg-[#FF7138]"],
+[class*="bg-[#FF6B35]"] {
+  background-color: var(--atomic-orange) !important;
+}
+
+[class*="hover:bg-[#E85A22]"]:hover {
+  background-color: #e85a22 !important;
+}
+
+[class*="text-[#FF7138]"],
+[class*="text-[#FF6B35]"] {
+  color: #a83d12 !important;
+}

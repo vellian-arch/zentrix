@@ -1,0 +1,9 @@
+datasource db {
+  provider = "postgresql"
+}
+
+model ZentrixConnectionCheck {
+  id        Int      @id @default(autoincrement())
+  message   String   @default("ZENTRIX database connected")
+  createdAt DateTime @default(now())
+}

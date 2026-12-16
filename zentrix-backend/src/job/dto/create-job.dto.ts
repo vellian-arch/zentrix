@@ -1,0 +1,154 @@
+
+import {
+  IsArray,
+  IsDateString,
+  IsEnum,
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsBoolean,
+  Max,
+  MaxLength,
+  Min,
+  MinLength,
+  ValidateNested,
+  ArrayMaxSize,
+  ArrayUnique,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+
+import {
+  FreelancerEmploymentType,
+  FreelancerWorkArrangement,
+  SkillProficiency,
+  JobExperienceLevel,
+  JobCompensationType,
+} from '../../generated/prisma/client.js';
+
+class JobSkillInputDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(100)
+  name!: string;
+
+  @IsOptional()
+  @IsEnum(SkillProficiency)
+  requiredProficiency?: SkillProficiency;
+}
+
+export class CreateJobDto {
+  @IsString()
+  @MinLength(3)
+  @MaxLength(180)
+  title!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  summary?: string;
+
+  @IsString()
+  @MinLength(30)
+  description!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10000)
+  responsibilities?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10000)
+  qualifications?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10000)
+  benefits?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(10000)
+  applicationInstructions?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  applicationMethod?: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  openings?: number;
+
+  @IsEnum(FreelancerEmploymentType)
+  employmentType!: FreelancerEmploymentType;
+
+  @IsEnum(FreelancerWorkArrangement)
+  workArrangement!: FreelancerWorkArrangement;
+
+  @IsEnum(JobExperienceLevel)
+  experienceLevel!: JobExperienceLevel;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2)
+  countryCode?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  city?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  location?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  isRemote?: boolean;
+
+  @IsOptional()
+  @IsEnum(JobCompensationType)
+  compensationType?: JobCompensationType;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  minimumBudget?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  maximumBudget?: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(3)
+  currency?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  salaryPeriod?: string;
+
+  @IsOptional()
+  @IsDateString()
+  applicationDeadline?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(30)
+  @ArrayUnique((skill: JobSkillInputDto) =>
+    skill.name?.trim().toLowerCase(),
+  )
+  @ValidateNested({ each: true })
+  @Type(() => JobSkillInputDto)
+  requiredSkills?: JobSkillInputDto[];
+}

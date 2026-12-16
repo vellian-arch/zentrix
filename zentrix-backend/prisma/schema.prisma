@@ -1,0 +1,2216 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ZentrixConnectionCheck {
+  id        Int      @id @default(autoincrement())
+  message   String   @default("ZENTRIX database connected")
+  createdAt DateTime @default(now())
+}
+
+enum UserRole {
+  FREELANCER
+  COMPANY
+  INDIVIDUAL_CLIENT
+  ADMIN
+}
+
+enum AccountStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum OrganizationType {
+  COMPANY
+  STARTUP
+  AGENCY
+  NON_PROFIT
+  EDUCATIONAL_INSTITUTION
+  COMMUNITY
+  OTHER
+}
+
+enum OrganizationVerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum OrganizationVerificationSubmissionStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum OrganizationReviewStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+  HIDDEN
+}
+
+enum OrganizationMemberRole {
+  OWNER
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum OrganizationMemberStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+enum OrganizationActivityAction {
+  ORGANIZATION_CREATED
+  ORGANIZATION_UPDATED
+  SETTINGS_UPDATED
+  MEMBER_INVITED
+  INVITATION_REVOKED
+  MEMBER_JOINED
+  MEMBER_ROLE_UPDATED
+  MEMBER_SUSPENDED
+  MEMBER_REACTIVATED
+  MEMBER_REMOVED
+  JOB_CREATED
+  JOB_UPDATED
+  JOB_PUBLISHED
+  JOB_PAUSED
+  JOB_CLOSED
+  JOB_REOPENED
+  JOB_ARCHIVED
+  JOB_DELETED
+  APPLICATION_STATUS_UPDATED
+}
+
+enum OrganizationPortfolioStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum JobStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  CLOSED
+  ARCHIVED
+}
+
+enum JobApplicationStatus {
+  PENDING
+  UNDER_REVIEW
+  SHORTLISTED
+  INTERVIEW
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum JobExperienceLevel {
+  ENTRY_LEVEL
+  JUNIOR
+  INTERMEDIATE
+  SENIOR
+  EXPERT
+}
+
+enum JobCompensationType {
+  FIXED
+  HOURLY
+  RANGE
+  NEGOTIABLE
+}
+
+enum HackathonStatus {
+  DRAFT
+  PUBLISHED
+  REGISTRATION_CLOSED
+  IN_PROGRESS
+  JUDGING
+  COMPLETED
+  CANCELLED
+  ARCHIVED
+}
+
+enum HackathonParticipationType {
+  INDIVIDUAL
+  TEAM
+}
+
+enum HackathonRegistrationStatus {
+  REGISTERED
+  CONFIRMED
+  WAITLISTED
+  WITHDRAWN
+  DISQUALIFIED
+}
+
+enum HackathonTeamMemberRole {
+  LEADER
+  MEMBER
+}
+
+enum HackathonTeamMemberStatus {
+  INVITED
+  ACTIVE
+  LEFT
+  REMOVED
+}
+
+enum HackathonSubmissionStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  DISQUALIFIED
+  WITHDRAWN
+}
+
+enum HackathonJudgeStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  REMOVED
+}
+
+enum HackathonScoreStatus {
+  DRAFT
+  SUBMITTED
+  LOCKED
+}
+
+enum SkillProficiency {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum FreelancerEmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+  INTERNSHIP
+  VOLUNTEER
+}
+
+enum FreelancerEducationLevel {
+  HIGH_SCHOOL
+  CERTIFICATE
+  DIPLOMA
+  BACHELORS
+  MASTERS
+  DOCTORATE
+  PROFESSIONAL
+  OTHER
+}
+
+enum FreelancerWorkArrangement {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum FreelancerEngagementType {
+  PROJECT_BASED
+  HOURLY
+  FIXED_PRICE
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+enum FreelancerWorkingHours {
+  FLEXIBLE
+  BUSINESS_HOURS
+  DAYTIME
+  EVENING
+  NIGHT
+}
+
+enum FreelancerRecordVerificationStatus {
+  SELF_REPORTED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum FreelancerVerificationType {
+  IDENTITY
+  EDUCATION
+  PROFESSIONAL_CERTIFICATION
+  EMPLOYMENT
+  PROJECT_EXPERIENCE
+}
+
+enum FreelancerVerificationStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  REVOKED
+  CANCELLED
+}
+
+enum FreelancerVerificationLevel {
+  BASIC
+  PROFESSIONAL
+  EXPERT
+}
+
+enum StoredFilePurpose {
+  VERIFICATION_EVIDENCE
+  DISPUTE_EVIDENCE
+  PROFILE_PHOTO
+  PORTFOLIO_MEDIA
+  ORGANIZATION_DOCUMENT
+  ORGANIZATION_PORTFOLIO_MEDIA
+  PROJECT_ATTACHMENT
+  CONTRACT
+  OTHER
+}
+
+enum StoredFileStatus {
+  PENDING
+  AVAILABLE
+  QUARANTINED
+  DELETING
+  DELETED
+  FAILED
+}
+
+enum StorageProvider {
+  CLOUDFLARE_R2
+}
+
+enum NotificationCategory {
+  SECURITY
+  ACCOUNT
+  VERIFICATION
+  ORGANIZATION
+  JOB
+  APPLICATION
+  SYSTEM
+  MARKETING
+}
+
+enum SecurityEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILED
+  LOGOUT
+  PASSWORD_CHANGED
+  PASSWORD_RESET
+  EMAIL_CHANGE_REQUESTED
+  EMAIL_CHANGED
+  SESSION_REVOKED
+  ACCOUNT_SUSPENDED
+  ACCOUNT_REACTIVATED
+}
+
+enum PaymentAgreementStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  DISPUTED
+  REFUNDED
+}
+
+enum PaymentStage {
+  UPFRONT_40
+  COMPLETION_60
+}
+
+enum PaymentInstallmentStatus {
+  PENDING
+  REQUIRES_ACTION
+  PROCESSING
+  HELD
+  RELEASED
+  FAILED
+  CANCELLED
+  REFUNDED
+  REVERSED
+}
+
+enum PaymentProvider {
+  MANUAL
+  STRIPE
+  PAYPAL
+  MPESA
+  FLUTTERWAVE
+  PAYSTACK
+}
+
+enum PayoutAccountStatus {
+  PENDING
+  ONBOARDING
+  RESTRICTED
+  ENABLED
+  DISABLED
+}
+
+enum PaymentPayoutStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentTransactionStatus {
+  INITIATED
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+  REVERSED
+}
+
+enum PaymentRefundStatus {
+  REQUESTED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentWebhookEventStatus {
+  RECEIVED
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+enum PaymentDisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  AWAITING_RESPONSE
+  RESOLVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum PaymentDisputeReason {
+  NON_PAYMENT
+  INCOMPLETE_WORK
+  POOR_QUALITY
+  MISREPRESENTATION
+  UNAUTHORIZED_CHARGES
+  REFUND_DISAGREEMENT
+  CONTRACT_VIOLATION
+  OTHER
+}
+
+enum PaymentDisputeResolution {
+  RELEASE_TO_FREELANCER
+  REFUND_TO_COMPANY
+  PARTIAL_REFUND
+  MUTUAL_SETTLEMENT
+  NO_ACTION
+}
+
+enum PaymentDisputeExecutionStatus {
+  NOT_REQUIRED
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+}
+
+enum ProjectDeliveryStatus {
+  WAITING_FOR_CONFIRMATION
+  WAITING_FOR_UPFRONT_PAYMENT
+  IN_PROGRESS
+  SUBMITTED
+  REVISION_REQUESTED
+  APPROVED
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum ProjectDeliverySubmissionStatus {
+  SUBMITTED
+  REVISION_REQUESTED
+  APPROVED
+  SUPERSEDED
+}
+
+model User {
+  id                       String                   @id @default(uuid()) @db.Uuid
+  email                    String                   @unique @db.VarChar(255)
+  passwordHash             String                   @db.VarChar(255)
+  firstName                String                   @db.VarChar(100)
+  lastName                 String                   @db.VarChar(100)
+  role                     UserRole
+  status                   AccountStatus            @default(PENDING_VERIFICATION)
+  emailVerified            Boolean                  @default(false)
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+  passwordChangedAt        DateTime?
+  openedPaymentDisputes    PaymentDispute[]         @relation("PaymentDisputeOpener")
+  resolvedPaymentDisputes  PaymentDispute[]         @relation("PaymentDisputeResolver")
+  paymentDisputeActivities PaymentDisputeActivity[] @relation("PaymentDisputeActivityActor")
+  verificationTokens       VerificationToken[]
+  refreshTokens            RefreshToken[]
+  passwordResetTokens      PasswordResetToken[]
+  emailChangeTokens        EmailChangeToken[]
+
+  createdOrganizations              Organization[]                  @relation("OrganizationCreator")
+  createdJobs                       Job[]                           @relation("JobCreator")
+  individualClientJobs              Job[]                           @relation("IndividualClientJobOwner")
+  individualClientPaymentAgreements PaymentAgreement[]              @relation("IndividualClientPaymentOwner")
+  organizationMemberships           OrganizationMember[]
+  sentOrganizationInvites           OrganizationInvitation[]        @relation("OrganizationInviter")
+  projectDeliverySubmissionFiles    ProjectDeliverySubmissionFile[]
+  organizationActivities            OrganizationActivityLog[]       @relation("OrganizationActivityActor")
+
+  submittedOrganizationVerifications OrganizationVerification[] @relation("OrganizationVerificationSubmitter")
+  reviewedOrganizationVerifications  OrganizationVerification[] @relation("OrganizationVerificationReviewer")
+
+  authoredOrganizationReviews   OrganizationReview[]        @relation("OrganizationReviewAuthor")
+  moderatedOrganizationReviews  OrganizationReview[]        @relation("OrganizationReviewModerator")
+  freelancerProfile             FreelancerProfile?
+  jobBookmarks                  JobBookmark[]
+  repositoryStars               RepositoryStar[]
+  jobApplications               JobApplication[]
+  storedFiles                   StoredFile[]                @relation("StoredFileOwner")
+  paymentAgreementsAsFreelancer PaymentAgreement[]          @relation("PaymentFreelancer")
+  createdPaymentAgreements      PaymentAgreement[]          @relation("PaymentAgreementCreator")
+  requestedPaymentRefunds       PaymentRefund[]             @relation("PaymentRefundRequester")
+  submittedProjectDeliveries    ProjectDeliverySubmission[] @relation("ProjectDeliverySubmitter")
+  reviewedProjectDeliveries     ProjectDeliverySubmission[] @relation("ProjectDeliveryReviewer")
+  freelancerPayoutAccounts      FreelancerPayoutAccount[]
+  freelancerPayouts             PaymentPayout[]
+  notifications                 Notification[]
+  notificationPreferences       NotificationPreference[]
+  securityEvents                SecurityEvent[]
+  paymentFeeReconciliations     PaymentFeeReconciliation[]  @relation("PaymentFeeReconciliationAdmin")
+  createdHackathons             Hackathon[]                 @relation("HackathonCreator")
+  hackathonRegistrations        HackathonRegistration[]
+  hackathonJudges               HackathonJudge[]
+
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+model VerificationToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique @db.VarChar(255)
+  userId    String    @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("verification_tokens")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique @db.VarChar(255)
+  familyId  String    @db.Uuid
+  userId    String    @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique @db.VarChar(255)
+  userId    String    @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model EmailChangeToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique @db.VarChar(255)
+  userId    String    @db.Uuid
+  newEmail  String    @unique @db.VarChar(255)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_change_tokens")
+}
+
+model Organization {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @db.VarChar(150)
+  slug        String  @unique @db.VarChar(180)
+  legalName   String? @db.VarChar(200)
+  description String? @db.Text
+  tagline     String? @db.VarChar(160)
+  website     String? @db.VarChar(255)
+  logoUrl     String? @db.VarChar(500)
+
+  countryCode     String? @db.VarChar(2)
+  city            String? @db.VarChar(100)
+  businessAddress String? @db.VarChar(255)
+
+  industry    String? @db.VarChar(100)
+  companySize String? @db.VarChar(30)
+
+  contactEmail String? @db.VarChar(255)
+  contactPhone String? @db.VarChar(30)
+
+  linkedInUrl  String? @db.VarChar(255)
+  githubUrl    String? @db.VarChar(255)
+  xUrl         String? @db.VarChar(255)
+  facebookUrl  String? @db.VarChar(255)
+  instagramUrl String? @db.VarChar(255)
+  youtubeUrl   String? @db.VarChar(255)
+
+  type               OrganizationType               @default(COMPANY)
+  verificationStatus OrganizationVerificationStatus @default(UNVERIFIED)
+
+  isPublic Boolean @default(true)
+  isHiring Boolean @default(false)
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy   User                     @relation("OrganizationCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  members     OrganizationMember[]
+  invitations OrganizationInvitation[]
+
+  activityLogs OrganizationActivityLog[]
+
+  verifications OrganizationVerification[]
+  reviews       OrganizationReview[]
+
+  hiringPreferences OrganizationHiringPreference?
+  portfolioItems    OrganizationPortfolioItem[]
+  jobs              Job[]
+  paymentAgreements PaymentAgreement[]
+  hackathons        Hackathon[]
+
+  @@index([createdById])
+  @@index([type])
+  @@index([verificationStatus])
+  @@index([industry])
+  @@index([countryCode, city])
+  @@index([isPublic, isHiring])
+  @@map("organizations")
+}
+
+model OrganizationHiringPreference {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @unique @db.Uuid
+
+  employmentTypes  FreelancerEmploymentType[]  @default([])
+  workArrangements FreelancerWorkArrangement[] @default([])
+
+  experienceLevels String[] @default([])
+  requiredSkills   String[] @default([])
+
+  preferredCountries String[] @default([])
+  preferredCities    String[] @default([])
+
+  minimumSalary  Decimal? @db.Decimal(12, 2)
+  maximumSalary  Decimal? @db.Decimal(12, 2)
+  salaryCurrency String?  @db.VarChar(3)
+  salaryPeriod   String?  @db.VarChar(20)
+
+  requirePortfolio          Boolean @default(false)
+  requireVerifiedFreelancer Boolean @default(false)
+
+  hiringNotes String? @db.VarChar(3000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@map("organization_hiring_preferences")
+}
+
+model OrganizationPortfolioItem {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+
+  title       String  @db.VarChar(180)
+  slug        String  @db.VarChar(200)
+  summary     String? @db.VarChar(500)
+  description String  @db.Text
+
+  clientName       String? @db.VarChar(180)
+  industry         String? @db.VarChar(100)
+  organizationRole String? @db.VarChar(180)
+
+  technologies String[] @default([])
+  outcomes     String[] @default([])
+
+  projectUrl String? @db.VarChar(500)
+  githubUrl  String? @db.VarChar(500)
+
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  status     OrganizationPortfolioStatus @default(DRAFT)
+  isFeatured Boolean                     @default(false)
+  sortOrder  Int                         @default(0)
+
+  publishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization                 @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  media        OrganizationPortfolioMedia[]
+
+  @@unique([organizationId, slug])
+  @@index([organizationId, status, sortOrder])
+  @@index([organizationId, isFeatured])
+  @@index([publishedAt])
+  @@map("organization_portfolio_items")
+}
+
+model OrganizationPortfolioMedia {
+  id              String @id @default(uuid()) @db.Uuid
+  portfolioItemId String @db.Uuid
+  fileId          String @unique @db.Uuid
+
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  portfolioItem OrganizationPortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  file          StoredFile                @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([portfolioItemId, sortOrder])
+  @@map("organization_portfolio_media")
+}
+
+model OrganizationMember {
+  id             String                   @id @default(uuid()) @db.Uuid
+  organizationId String                   @db.Uuid
+  userId         String                   @db.Uuid
+  role           OrganizationMemberRole   @default(MEMBER)
+  status         OrganizationMemberStatus @default(ACTIVE)
+  joinedAt       DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId, status])
+  @@index([organizationId, role])
+  @@map("organization_members")
+}
+
+model OrganizationReview {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  reviewerId     String @db.Uuid
+
+  rating  Int
+  title   String? @db.VarChar(150)
+  comment String  @db.VarChar(3000)
+
+  status OrganizationReviewStatus @default(PENDING)
+
+  moderationNotes String?   @db.VarChar(2000)
+  moderatedById   String?   @db.Uuid
+  moderatedAt     DateTime?
+  publishedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  reviewer User @relation("OrganizationReviewAuthor", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  moderatedBy User? @relation("OrganizationReviewModerator", fields: [moderatedById], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, reviewerId])
+  @@index([organizationId, status, createdAt])
+  @@index([reviewerId, createdAt])
+  @@index([status, moderatedAt])
+  @@map("organization_reviews")
+}
+
+model OrganizationInvitation {
+  id             String                 @id @default(uuid()) @db.Uuid
+  organizationId String                 @db.Uuid
+  invitedById    String                 @db.Uuid
+  invitedEmail   String                 @db.VarChar(255)
+  role           OrganizationMemberRole @default(MEMBER)
+  tokenHash      String                 @unique @db.VarChar(255)
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime               @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy    User         @relation("OrganizationInviter", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, invitedEmail])
+  @@index([invitedById])
+  @@index([expiresAt])
+  @@map("organization_invitations")
+}
+
+model OrganizationVerification {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  submittedById  String @db.Uuid
+
+  registrationNumber  String? @db.VarChar(150)
+  registrationCountry String? @db.VarChar(100)
+
+  status OrganizationVerificationSubmissionStatus @default(PENDING)
+
+  reviewerId  String?   @db.Uuid
+  reviewNotes String?   @db.Text
+  reviewedAt  DateTime?
+
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  submittedBy User  @relation("OrganizationVerificationSubmitter", fields: [submittedById], references: [id], onDelete: Restrict)
+  reviewer    User? @relation("OrganizationVerificationReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  evidenceFiles OrganizationVerificationEvidence[]
+
+  @@index([organizationId, status])
+  @@index([submittedById])
+  @@index([reviewerId])
+  @@index([submittedAt])
+  @@map("organization_verifications")
+}
+
+model OrganizationVerificationEvidence {
+  id             String @id @default(uuid()) @db.Uuid
+  verificationId String @db.Uuid
+  fileId         String @unique @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  verification OrganizationVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  file         StoredFile               @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([verificationId])
+  @@map("organization_verification_evidence")
+}
+
+model OrganizationActivityLog {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @db.Uuid
+  actorId        String? @db.Uuid
+
+  actorName  String? @db.VarChar(200)
+  actorEmail String? @db.VarChar(255)
+
+  action      OrganizationActivityAction
+  description String                     @db.VarChar(1000)
+
+  entityType String? @db.VarChar(100)
+  entityId   String? @db.VarChar(100)
+
+  metadata  Json?
+  ipAddress String? @db.VarChar(64)
+  userAgent String? @db.VarChar(500)
+
+  createdAt DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor        User?        @relation("OrganizationActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, action, createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@map("organization_activity_logs")
+}
+
+model FreelancerProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  headline          String? @db.VarChar(180)
+  bio               String? @db.Text
+  professionalTitle String? @db.VarChar(150)
+
+  country  String? @db.VarChar(100)
+  city     String? @db.VarChar(100)
+  timezone String? @db.VarChar(100)
+
+  profilePhotoUrl String? @db.VarChar(500)
+  coverImageUrl   String? @db.VarChar(500)
+
+  profilePhotoFileId String? @unique @db.Uuid
+  coverImageFileId   String? @unique @db.Uuid
+
+  website     String? @db.VarChar(255)
+  linkedInUrl String? @db.VarChar(255)
+  githubUrl   String? @db.VarChar(255)
+
+  yearsOfExperience Int?
+
+  hourlyRate Decimal? @db.Decimal(12, 2)
+  currency   String?  @db.VarChar(3)
+
+  availability      Boolean @default(true)
+  profileVisibility Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  profilePhotoFile StoredFile? @relation("FreelancerProfilePhoto", fields: [profilePhotoFileId], references: [id], onDelete: Restrict)
+  coverImageFile   StoredFile? @relation("FreelancerProfileCover", fields: [coverImageFileId], references: [id], onDelete: Restrict)
+
+  skills         FreelancerSkill[]
+  portfolioItems FreelancerPortfolioItem[]
+  verifications  FreelancerVerification[]
+
+  employmentHistory   FreelancerEmployment[]
+  educationHistory    FreelancerEducation[]
+  certifications      FreelancerCertification[]
+  workPreference      FreelancerWorkPreference?
+  experienceRecords   FreelancerExperienceRecord[]
+  scoreSnapshots      FreelancerScoreSnapshot[]
+  developerRepository DeveloperRepository?
+
+  @@index([country, city])
+  @@index([availability])
+  @@map("freelancer_profiles")
+}
+
+model FreelancerSkill {
+  id                  String           @id @default(uuid()) @db.Uuid
+  freelancerProfileId String           @db.Uuid
+  name                String           @db.VarChar(100)
+  proficiency         SkillProficiency @default(INTERMEDIATE)
+  yearsOfExperience   Int?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([freelancerProfileId, name])
+  @@index([name])
+  @@index([proficiency])
+  @@map("freelancer_skills")
+}
+
+model FreelancerPortfolioItem {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  title       String  @db.VarChar(180)
+  description String  @db.Text
+  role        String? @db.VarChar(150)
+
+  technologies String[] @default([])
+
+  projectUrl       String?  @db.VarChar(500)
+  githubUrl        String?  @db.VarChar(500)
+  coverImageUrl    String?  @db.VarChar(500)
+  coverImageFileId String?  @unique @db.Uuid
+  mediaUrls        String[] @default([])
+
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  isPublished Boolean @default(true)
+  isFeatured  Boolean @default(false)
+  sortOrder   Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  coverImageFile StoredFile?                @relation("FreelancerPortfolioCover", fields: [coverImageFileId], references: [id], onDelete: Restrict)
+  media          FreelancerPortfolioMedia[]
+
+  @@index([freelancerProfileId])
+  @@index([isPublished])
+  @@index([isFeatured])
+  @@map("freelancer_portfolio_items")
+}
+
+model FreelancerVerification {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  employmentId    String? @db.Uuid
+  educationId     String? @db.Uuid
+  certificationId String? @db.Uuid
+  experienceId    String? @db.Uuid
+
+  type   FreelancerVerificationType
+  status FreelancerVerificationStatus @default(PENDING)
+  level  FreelancerVerificationLevel  @default(BASIC)
+
+  title               String  @db.VarChar(180)
+  description         String? @db.Text
+  issuingOrganization String? @db.VarChar(180)
+  credentialNumber    String? @db.VarChar(150)
+  credentialUrl       String? @db.VarChar(500)
+
+  evidenceUrls String[] @default([])
+
+  issuedAt  DateTime?
+  expiresAt DateTime?
+
+  reviewerId  String?   @db.Uuid
+  reviewNotes String?   @db.Text
+  reviewedAt  DateTime?
+
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  evidenceFiles FreelancerVerificationEvidence[]
+
+  employmentRecord    FreelancerEmployment?       @relation("EmploymentVerification", fields: [employmentId], references: [id], onDelete: SetNull)
+  educationRecord     FreelancerEducation?        @relation("EducationVerification", fields: [educationId], references: [id], onDelete: SetNull)
+  certificationRecord FreelancerCertification?    @relation("CertificationVerification", fields: [certificationId], references: [id], onDelete: SetNull)
+  experienceRecord    FreelancerExperienceRecord? @relation("ExperienceVerification", fields: [experienceId], references: [id], onDelete: SetNull)
+
+  @@index([freelancerProfileId, status])
+  @@index([type, status])
+  @@index([reviewerId])
+  @@index([submittedAt])
+  @@index([employmentId])
+  @@index([educationId])
+  @@index([certificationId])
+  @@index([experienceId])
+  @@map("freelancer_verifications")
+}
+
+model FreelancerEmployment {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  companyName    String                   @db.VarChar(180)
+  jobTitle       String                   @db.VarChar(180)
+  employmentType FreelancerEmploymentType
+  location       String?                  @db.VarChar(180)
+  description    String?                  @db.Text
+
+  startDate DateTime
+  endDate   DateTime?
+  isCurrent Boolean   @default(false)
+
+  verificationStatus FreelancerRecordVerificationStatus @default(SELF_REPORTED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile       FreelancerProfile        @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  verificationSubmissions FreelancerVerification[] @relation("EmploymentVerification")
+
+  @@index([freelancerProfileId, startDate])
+  @@index([verificationStatus])
+  @@map("freelancer_employment")
+}
+
+model FreelancerEducation {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  institution    String                   @db.VarChar(180)
+  qualification  String                   @db.VarChar(180)
+  educationLevel FreelancerEducationLevel
+  fieldOfStudy   String?                  @db.VarChar(180)
+  description    String?                  @db.Text
+
+  startDate DateTime?
+  endDate   DateTime?
+  grade     String?   @db.VarChar(100)
+
+  verificationStatus FreelancerRecordVerificationStatus @default(SELF_REPORTED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile       FreelancerProfile        @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  verificationSubmissions FreelancerVerification[] @relation("EducationVerification")
+
+  @@index([freelancerProfileId])
+  @@index([verificationStatus])
+  @@map("freelancer_education")
+}
+
+model FreelancerCertification {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  name                String  @db.VarChar(180)
+  issuingOrganization String  @db.VarChar(180)
+  credentialId        String? @db.VarChar(180)
+  credentialUrl       String? @db.VarChar(500)
+
+  issuedAt  DateTime?
+  expiresAt DateTime?
+
+  verificationStatus FreelancerRecordVerificationStatus @default(SELF_REPORTED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile       FreelancerProfile        @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  verificationSubmissions FreelancerVerification[] @relation("CertificationVerification")
+
+  @@index([freelancerProfileId])
+  @@index([verificationStatus])
+  @@map("freelancer_certifications")
+}
+
+model FreelancerWorkPreference {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @unique @db.Uuid
+
+  engagementTypes  FreelancerEngagementType[]  @default([])
+  workArrangements FreelancerWorkArrangement[] @default([])
+  workingHours     FreelancerWorkingHours      @default(FLEXIBLE)
+
+  minimumHourlyRate Decimal? @db.Decimal(12, 2)
+  currency          String?  @db.VarChar(3)
+
+  willingToRelocate Boolean   @default(false)
+  availableFrom     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@map("freelancer_work_preferences")
+}
+
+model FreelancerExperienceRecord {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  projectTitle String   @db.VarChar(180)
+  clientName   String?  @db.VarChar(180)
+  description  String?  @db.Text
+  technologies String[] @default([])
+
+  projectReference String? @db.VarChar(500)
+
+  startedAt   DateTime
+  completedAt DateTime?
+
+  verificationStatus FreelancerRecordVerificationStatus @default(SELF_REPORTED)
+  verifiedAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile       FreelancerProfile        @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  verificationSubmissions FreelancerVerification[] @relation("ExperienceVerification")
+
+  @@index([freelancerProfileId, verificationStatus])
+  @@index([startedAt, completedAt])
+  @@map("freelancer_experience_records")
+}
+
+model FreelancerScoreSnapshot {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @db.Uuid
+
+  experienceScore  Decimal @db.Decimal(5, 2)
+  reliabilityScore Decimal @db.Decimal(5, 2)
+  feedbackScore    Decimal @db.Decimal(5, 2)
+  skillsScore      Decimal @db.Decimal(5, 2)
+  portfolioScore   Decimal @db.Decimal(5, 2)
+
+  totalScore Decimal @db.Decimal(5, 2)
+
+  scoringVersion String   @default("1.0") @db.VarChar(20)
+  calculatedAt   DateTime @default(now())
+
+  freelancerProfile FreelancerProfile @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerProfileId, calculatedAt])
+  @@index([totalScore])
+  @@map("freelancer_score_snapshots")
+}
+
+model StoredFile {
+  id      String @id @default(uuid()) @db.Uuid
+  ownerId String @db.Uuid
+
+  provider  StorageProvider @default(CLOUDFLARE_R2)
+  bucket    String          @db.VarChar(100)
+  objectKey String          @unique @db.VarChar(500)
+
+  originalName String  @db.VarChar(255)
+  mimeType     String  @db.VarChar(150)
+  extension    String? @db.VarChar(20)
+  sizeBytes    Int
+
+  purpose StoredFilePurpose
+  status  StoredFileStatus  @default(PENDING)
+
+  checksumSha256 String? @db.VarChar(64)
+
+  uploadedAt DateTime?
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  owner                  User                       @relation("StoredFileOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  paymentDisputeEvidence PaymentDisputeEvidence?
+  profilePhotoFor        FreelancerProfile?         @relation("FreelancerProfilePhoto")
+  profileCoverFor        FreelancerProfile?         @relation("FreelancerProfileCover")
+  portfolioCoverFor      FreelancerPortfolioItem?   @relation("FreelancerPortfolioCover")
+  portfolioMedia         FreelancerPortfolioMedia[]
+
+  verificationEvidence             FreelancerVerificationEvidence[]
+  organizationVerificationEvidence OrganizationVerificationEvidence[]
+  organizationPortfolioMedia       OrganizationPortfolioMedia[]
+  projectDeliverySubmissionFile    ProjectDeliverySubmissionFile?
+
+  @@index([ownerId, status])
+  @@index([purpose, status])
+  @@index([createdAt])
+  @@map("stored_files")
+}
+
+model FreelancerPortfolioMedia {
+  id              String @id @default(uuid()) @db.Uuid
+  portfolioItemId String @db.Uuid
+  fileId          String @unique @db.Uuid
+
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  portfolioItem FreelancerPortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  file          StoredFile              @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([portfolioItemId, sortOrder])
+  @@map("freelancer_portfolio_media")
+}
+
+model FreelancerVerificationEvidence {
+  id             String @id @default(uuid()) @db.Uuid
+  verificationId String @db.Uuid
+  fileId         String @unique @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  verification FreelancerVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  file         StoredFile             @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([verificationId])
+  @@map("freelancer_verification_evidence")
+}
+
+model Notification {
+  id          String @id @default(uuid()) @db.Uuid
+  recipientId String @db.Uuid
+
+  category NotificationCategory
+  type     String               @db.VarChar(80)
+
+  title   String @db.VarChar(180)
+  message String @db.VarChar(1000)
+  data    Json?
+
+  deduplicationKey String? @unique @db.VarChar(200)
+
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  recipient User @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@index([recipientId, readAt, createdAt])
+  @@index([recipientId, category, createdAt])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  category NotificationCategory
+
+  inAppEnabled Boolean @default(true)
+  emailEnabled Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+  @@index([userId])
+  @@map("notification_preferences")
+}
+
+model SecurityEvent {
+  id        String            @id @default(uuid()) @db.Uuid
+  userId    String            @db.Uuid
+  type      SecurityEventType
+  ipAddress String?           @db.VarChar(64)
+  userAgent String?           @db.VarChar(500)
+  metadata  Json?
+  createdAt DateTime          @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("security_events")
+}
+
+model Job {
+  id                 String  @id @default(uuid()) @db.Uuid
+  organizationId     String? @db.Uuid
+  individualClientId String? @db.Uuid
+  createdById        String  @db.Uuid
+
+  title       String  @db.VarChar(180)
+  slug        String  @db.VarChar(200)
+  summary     String? @db.VarChar(500)
+  description String  @db.Text
+
+  responsibilities        String? @db.Text
+  qualifications          String? @db.Text
+  benefits                String? @db.Text
+  applicationInstructions String? @db.Text
+  applicationMethod       String? @db.VarChar(100)
+  openings                Int     @default(1)
+
+  status JobStatus @default(DRAFT)
+
+  employmentType  FreelancerEmploymentType
+  workArrangement FreelancerWorkArrangement
+  experienceLevel JobExperienceLevel
+
+  countryCode String? @db.VarChar(2)
+  city        String? @db.VarChar(100)
+  location    String? @db.VarChar(255)
+  isRemote    Boolean @default(false)
+
+  compensationType JobCompensationType @default(NEGOTIABLE)
+  minimumBudget    Decimal?            @db.Decimal(12, 2)
+  maximumBudget    Decimal?            @db.Decimal(12, 2)
+  currency         String?             @db.VarChar(3)
+  salaryPeriod     String?             @db.VarChar(20)
+
+  applicationDeadline DateTime?
+  publishedAt         DateTime?
+  closedAt            DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization     Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  individualClient User?         @relation("IndividualClientJobOwner", fields: [individualClientId], references: [id], onDelete: Restrict)
+  createdBy        User          @relation("JobCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  requiredSkills JobSkill[]
+  bookmarks      JobBookmark[]
+
+  applications JobApplication[]
+
+  @@unique([organizationId, slug])
+  @@unique([individualClientId, slug])
+  @@index([organizationId, status])
+  @@index([individualClientId, status])
+  @@index([status, publishedAt])
+  @@index([employmentType])
+  @@index([workArrangement])
+  @@index([experienceLevel])
+  @@index([countryCode, city])
+  @@index([applicationDeadline])
+  @@index([createdById])
+  @@map("jobs")
+}
+
+model JobSkill {
+  id    String @id @default(uuid()) @db.Uuid
+  jobId String @db.Uuid
+  name  String @db.VarChar(100)
+
+  requiredProficiency SkillProficiency?
+
+  createdAt DateTime @default(now())
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, name])
+  @@index([name])
+  @@map("job_skills")
+}
+
+model JobBookmark {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  jobId     String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@index([userId, createdAt])
+  @@index([jobId])
+  @@map("job_bookmarks")
+}
+
+model JobApplication {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  jobId  String @db.Uuid
+
+  coverLetter    String?  @db.Text
+  proposedBudget Decimal? @db.Decimal(12, 2)
+  currency       String?  @db.VarChar(3)
+
+  status JobApplicationStatus @default(PENDING)
+
+  submittedAt DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  withdrawnAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  paymentAgreement PaymentAgreement?
+
+  @@unique([userId, jobId])
+  @@index([jobId, status, submittedAt])
+  @@index([userId, submittedAt])
+  @@map("job_applications")
+}
+
+model PaymentAgreement {
+  id                 String  @id @default(uuid()) @db.Uuid
+  applicationId      String  @unique @db.Uuid
+  organizationId     String? @db.Uuid
+  individualClientId String? @db.Uuid
+  freelancerId       String  @db.Uuid
+  createdById        String  @db.Uuid
+
+  totalAmount          Decimal @db.Decimal(12, 2)
+  upfrontPercentage    Decimal @default(40) @db.Decimal(5, 2)
+  completionPercentage Decimal @default(60) @db.Decimal(5, 2)
+
+  upfrontAmount                Decimal @db.Decimal(12, 2)
+  completionAmount             Decimal @db.Decimal(12, 2)
+  platformCommissionPercentage Decimal @default(40) @db.Decimal(5, 2)
+  freelancerPercentage         Decimal @default(60) @db.Decimal(5, 2)
+
+  platformCommissionAmount Decimal @db.Decimal(12, 2)
+  freelancerGrossAmount    Decimal @db.Decimal(12, 2)
+
+  currency String @db.VarChar(3)
+
+  status PaymentAgreementStatus @default(DRAFT)
+
+  agreedAt              DateTime?
+  completedAt           DateTime?
+  cancelledAt           DateTime?
+  projectDelivery       ProjectDelivery?
+  companyConfirmedAt    DateTime?
+  freelancerConfirmedAt DateTime?
+
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  disputes  PaymentDispute[]
+
+  application      JobApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  organization     Organization?  @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  individualClient User?          @relation("IndividualClientPaymentOwner", fields: [individualClientId], references: [id], onDelete: Restrict)
+  freelancer       User           @relation("PaymentFreelancer", fields: [freelancerId], references: [id], onDelete: Restrict)
+  createdBy        User           @relation("PaymentAgreementCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  installments PaymentInstallment[]
+
+  @@index([organizationId, status])
+  @@index([individualClientId, status])
+  @@index([freelancerId, status])
+  @@index([createdAt])
+  @@map("payment_agreements")
+}
+
+model PaymentInstallment {
+  id          String @id @default(uuid()) @db.Uuid
+  agreementId String @db.Uuid
+
+  stage    PaymentStage
+  amount   Decimal      @db.Decimal(12, 2)
+  currency String       @db.VarChar(3)
+
+  status PaymentInstallmentStatus @default(PENDING)
+
+  dueAt      DateTime?
+  paidAt     DateTime?
+  releasedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  agreement    PaymentAgreement     @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+  transactions PaymentTransaction[]
+  payouts      PaymentPayout[]
+
+  @@unique([agreementId, stage])
+  @@index([status, dueAt])
+  @@map("payment_installments")
+}
+
+model PaymentTransaction {
+  id            String @id @default(uuid()) @db.Uuid
+  installmentId String @db.Uuid
+
+  provider PaymentProvider
+  status   PaymentTransactionStatus @default(INITIATED)
+
+  amount                Decimal  @db.Decimal(12, 2)
+  currency              String   @db.VarChar(3)
+  // Actual fee charged by the provider for receiving this payment
+  processingFeeAmount   Decimal? @db.Decimal(12, 2)
+  processingFeeCurrency String?  @db.VarChar(3)
+  providerNetAmount     Decimal? @db.Decimal(12, 2)
+
+  providerReference String? @db.VarChar(255)
+  idempotencyKey    String? @unique @db.VarChar(255)
+
+  failureCode    String? @db.VarChar(100)
+  failureMessage String? @db.Text
+
+  requestData  Json?
+  responseData Json?
+
+  initiatedAt DateTime  @default(now())
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  installment        PaymentInstallment         @relation(fields: [installmentId], references: [id], onDelete: Restrict)
+  refunds            PaymentRefund[]
+  payouts            PaymentPayout[]
+  feeReconciliations PaymentFeeReconciliation[]
+
+  @@unique([provider, providerReference])
+  @@index([installmentId, status])
+  @@index([createdAt])
+  @@map("payment_transactions")
+}
+
+model PaymentFeeReconciliation {
+  id            String @id @default(uuid()) @db.Uuid
+  transactionId String @db.Uuid
+  adminId       String @db.Uuid
+
+  currency String @db.VarChar(3)
+
+  previousFeeAmount Decimal? @db.Decimal(12, 2)
+  previousNetAmount Decimal? @db.Decimal(12, 2)
+
+  newFeeAmount Decimal  @db.Decimal(12, 2)
+  newNetAmount Decimal? @db.Decimal(12, 2)
+
+  reason String @db.VarChar(1000)
+
+  createdAt DateTime @default(now())
+
+  transaction PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  admin       User               @relation("PaymentFeeReconciliationAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([transactionId, createdAt])
+  @@index([adminId, createdAt])
+  @@map("payment_fee_reconciliations")
+}
+
+model PaymentRefund {
+  id            String @id @default(uuid()) @db.Uuid
+  transactionId String @db.Uuid
+  requestedById String @db.Uuid
+
+  provider PaymentProvider
+  status   PaymentRefundStatus @default(REQUESTED)
+
+  amount   Decimal @db.Decimal(12, 2)
+  currency String  @db.VarChar(3)
+
+  providerRefundId String? @db.VarChar(255)
+  idempotencyKey   String  @unique @db.VarChar(255)
+
+  reason         String? @db.Text
+  failureCode    String? @db.VarChar(100)
+  failureMessage String? @db.Text
+
+  requestData  Json?
+  responseData Json?
+
+  requestedAt DateTime  @default(now())
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  transaction PaymentTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  requestedBy User               @relation("PaymentRefundRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+
+  @@unique([provider, providerRefundId])
+  @@index([transactionId, status])
+  @@index([requestedById, createdAt])
+  @@index([status, createdAt])
+  @@map("payment_refunds")
+}
+
+model FreelancerPayoutAccount {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  provider PaymentProvider
+  status   PayoutAccountStatus @default(PENDING)
+
+  providerAccountId String? @db.VarChar(255)
+  recipientEmail    String? @db.VarChar(255)
+
+  country  String? @db.VarChar(2)
+  currency String? @db.VarChar(3)
+
+  detailsSubmitted Boolean @default(false)
+  payoutsEnabled   Boolean @default(false)
+
+  requirementsDue Json?
+
+  onboardingCompletedAt DateTime?
+  lastSyncedAt          DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancer User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  payouts    PaymentPayout[]
+
+  @@unique([userId, provider])
+  @@unique([provider, providerAccountId])
+  @@index([status, provider])
+  @@map("freelancer_payout_accounts")
+}
+
+model PaymentPayout {
+  id                  String              @id @default(uuid()) @db.Uuid
+  freelancerId        String              @db.Uuid
+  installmentId       String              @db.Uuid
+  sourceTransactionId String              @db.Uuid
+  payoutAccountId     String              @db.Uuid
+  provider            PaymentProvider
+  status              PaymentPayoutStatus @default(PENDING)
+
+  amount              Decimal  @db.Decimal(12, 2)
+  currency            String   @db.VarChar(3)
+  // amount is the freelancer's gross entitlement
+  // Fee is populated only when confirmed by the payout provider
+  providerFeeAmount   Decimal? @db.Decimal(12, 2)
+  providerFeeCurrency String?  @db.VarChar(3)
+  netAmount           Decimal? @db.Decimal(12, 2)
+  providerReference   String?  @db.VarChar(255)
+  idempotencyKey      String   @unique @db.VarChar(255)
+
+  failureCode    String? @db.VarChar(100)
+  failureMessage String? @db.Text
+
+  requestData  Json?
+  responseData Json?
+
+  requestedAt DateTime  @default(now())
+  processedAt DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancer        User                    @relation(fields: [freelancerId], references: [id], onDelete: Restrict)
+  installment       PaymentInstallment      @relation(fields: [installmentId], references: [id], onDelete: Restrict)
+  sourceTransaction PaymentTransaction      @relation(fields: [sourceTransactionId], references: [id], onDelete: Restrict)
+  payoutAccount     FreelancerPayoutAccount @relation(fields: [payoutAccountId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, providerReference])
+  @@index([sourceTransactionId, status])
+  @@index([freelancerId, status, createdAt])
+  @@index([installmentId, status])
+  @@index([payoutAccountId, status])
+  @@index([status, createdAt])
+  @@map("payment_payouts")
+}
+
+model PaymentWebhookEvent {
+  id        String                    @id @default(uuid()) @db.Uuid
+  provider  PaymentProvider
+  eventId   String                    @db.VarChar(255)
+  eventType String                    @db.VarChar(255)
+  status    PaymentWebhookEventStatus @default(RECEIVED)
+
+  attempts    Int       @default(0)
+  processedAt DateTime?
+  lastError   String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, eventId])
+  @@index([status, createdAt])
+  @@map("payment_webhook_events")
+}
+
+model PaymentDispute {
+  id           String               @id @default(uuid()) @db.Uuid
+  agreementId  String               @db.Uuid
+  openedById   String               @db.Uuid
+  resolvedById String?              @db.Uuid
+  reason       PaymentDisputeReason
+  description  String               @db.Text
+
+  status     PaymentDisputeStatus      @default(OPEN)
+  resolution PaymentDisputeResolution?
+
+  resolutionNotes           String?                        @db.Text
+  resolutionExecutionStatus PaymentDisputeExecutionStatus?
+  resolutionAmount          Decimal?                       @db.Decimal(12, 2)
+
+  executionReference      String?   @db.VarChar(255)
+  executionFailureMessage String?   @db.Text
+  executionStartedAt      DateTime?
+  executionCompletedAt    DateTime?
+  openedAt                DateTime  @default(now())
+  resolvedAt              DateTime?
+  closedAt                DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  previousAgreementStatus PaymentAgreementStatus?
+  evidence                PaymentDisputeEvidence[]
+
+  agreement PaymentAgreement @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+
+  openedBy User @relation("PaymentDisputeOpener", fields: [openedById], references: [id], onDelete: Restrict)
+
+  resolvedBy User? @relation("PaymentDisputeResolver", fields: [resolvedById], references: [id], onDelete: Restrict)
+
+  activities PaymentDisputeActivity[]
+
+  @@index([agreementId, status])
+  @@index([openedById, status])
+  @@index([status, createdAt])
+  @@map("payment_disputes")
+}
+
+model PaymentDisputeActivity {
+  id        String @id @default(uuid()) @db.Uuid
+  disputeId String @db.Uuid
+  actorId   String @db.Uuid
+
+  action      String @db.VarChar(100)
+  description String @db.Text
+  metadata    Json?
+
+  createdAt DateTime @default(now())
+
+  dispute PaymentDispute @relation(fields: [disputeId], references: [id], onDelete: Restrict)
+
+  actor User @relation("PaymentDisputeActivityActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([disputeId, createdAt])
+  @@index([actorId])
+  @@map("payment_dispute_activities")
+}
+
+model PaymentDisputeEvidence {
+  id        String @id @default(uuid()) @db.Uuid
+  disputeId String @db.Uuid
+  fileId    String @unique @db.Uuid
+
+  description String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+
+  dispute PaymentDispute @relation(fields: [disputeId], references: [id], onDelete: Restrict)
+  file    StoredFile     @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([disputeId, createdAt])
+  @@map("payment_dispute_evidence")
+}
+
+model ProjectDelivery {
+  id          String @id @default(uuid()) @db.Uuid
+  agreementId String @unique @db.Uuid
+
+  status ProjectDeliveryStatus @default(WAITING_FOR_CONFIRMATION)
+
+  agreedDeadline                DateTime?
+  companyDeadlineConfirmedAt    DateTime?
+  freelancerDeadlineConfirmedAt DateTime?
+
+  startedAt       DateTime?
+  lastSubmittedAt DateTime?
+  approvedAt      DateTime?
+  completedAt     DateTime?
+  cancelledAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  agreement         PaymentAgreement            @relation(fields: [agreementId], references: [id], onDelete: Restrict)
+  submissions       ProjectDeliverySubmission[]
+  deadlineRevisions ProjectDeadlineRevision[]
+
+  @@index([status, updatedAt])
+  @@map("project_deliveries")
+}
+
+model ProjectDeadlineRevision {
+  id         String @id @default(uuid()) @db.Uuid
+  deliveryId String @db.Uuid
+
+  previousDeadline DateTime?
+  proposedDeadline DateTime
+
+  proposedById String @db.Uuid
+
+  companyConfirmedAt    DateTime?
+  freelancerConfirmedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  delivery ProjectDelivery @relation(fields: [deliveryId], references: [id], onDelete: Restrict)
+
+  @@index([deliveryId, createdAt])
+  @@map("project_deadline_revisions")
+}
+
+model ProjectDeliverySubmission {
+  id         String @id @default(uuid()) @db.Uuid
+  deliveryId String @db.Uuid
+
+  version Int
+  message String @db.Text
+
+  status ProjectDeliverySubmissionStatus @default(SUBMITTED)
+
+  reviewNotes String? @db.Text
+
+  submittedById String  @db.Uuid
+  reviewedById  String? @db.Uuid
+
+  submittedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  delivery ProjectDelivery @relation(fields: [deliveryId], references: [id], onDelete: Restrict)
+
+  submittedBy User  @relation("ProjectDeliverySubmitter", fields: [submittedById], references: [id], onDelete: Restrict)
+  reviewedBy  User? @relation("ProjectDeliveryReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  files ProjectDeliverySubmissionFile[]
+
+  @@unique([deliveryId, version])
+  @@index([deliveryId, submittedAt])
+  @@index([status, submittedAt])
+  @@map("project_delivery_submissions")
+}
+
+model ProjectDeliverySubmissionFile {
+  id           String @id @default(uuid()) @db.Uuid
+  submissionId String @db.Uuid
+  fileId       String @unique @db.Uuid
+
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  submission ProjectDeliverySubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict)
+  file       StoredFile                @relation(fields: [fileId], references: [id], onDelete: Restrict)
+  user       User?                     @relation(fields: [userId], references: [id])
+  userId     String?                   @db.Uuid
+
+  @@index([submissionId, sortOrder])
+  @@map("project_delivery_submission_files")
+}
+
+enum RepositoryVisibility {
+  PUBLIC
+  PRIVATE
+  UNLISTED
+}
+
+enum RepositoryProjectStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum RepositoryLinkType {
+  GITHUB
+  GITLAB
+  BITBUCKET
+  DEMO
+  DOCUMENTATION
+  OTHER
+}
+
+model DeveloperRepository {
+  id                  String @id @default(uuid()) @db.Uuid
+  freelancerProfileId String @unique @db.Uuid
+
+  name        String  @db.VarChar(150)
+  slug        String  @unique @db.VarChar(180)
+  description String? @db.Text
+  readme      String? @db.Text
+
+  visibility RepositoryVisibility @default(PUBLIC)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  freelancerProfile FreelancerProfile   @relation(fields: [freelancerProfileId], references: [id], onDelete: Cascade)
+  projects          RepositoryProject[]
+  stars             RepositoryStar[]
+
+  @@index([visibility])
+  @@map("developer_repositories")
+}
+
+model RepositoryProject {
+  id           String @id @default(uuid()) @db.Uuid
+  repositoryId String @db.Uuid
+
+  title       String  @db.VarChar(180)
+  slug        String  @db.VarChar(200)
+  description String  @db.Text
+  readme      String? @db.Text
+
+  primaryLanguage String? @db.VarChar(100)
+  license         String? @db.VarChar(100)
+
+  status     RepositoryProjectStatus @default(DRAFT)
+  visibility RepositoryVisibility    @default(PUBLIC)
+
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  repository   DeveloperRepository     @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  technologies ProjectTechnology[]
+  links        RepositoryProjectLink[]
+
+  @@unique([repositoryId, slug])
+  @@index([repositoryId, status])
+  @@index([visibility])
+  @@index([primaryLanguage])
+  @@map("repository_projects")
+}
+
+model RepositoryTechnology {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique @db.VarChar(100)
+  slug      String   @unique @db.VarChar(120)
+  createdAt DateTime @default(now())
+
+  projects ProjectTechnology[]
+
+  @@map("repository_technologies")
+}
+
+model ProjectTechnology {
+  id           String @id @default(uuid()) @db.Uuid
+  projectId    String @db.Uuid
+  technologyId String @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  project    RepositoryProject    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology RepositoryTechnology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, technologyId])
+  @@index([technologyId])
+  @@map("project_technologies")
+}
+
+model RepositoryProjectLink {
+  id        String @id @default(uuid()) @db.Uuid
+  projectId String @db.Uuid
+
+  type  RepositoryLinkType
+  label String?            @db.VarChar(100)
+  url   String             @db.VarChar(1000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project RepositoryProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([type])
+  @@map("repository_project_links")
+}
+
+model RepositoryStar {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  repositoryId String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repository DeveloperRepository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, repositoryId])
+  @@index([repositoryId, createdAt])
+  @@index([userId, createdAt])
+  @@map("repository_stars")
+}
+
+model Hackathon {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  createdById    String @db.Uuid
+
+  title       String  @db.VarChar(180)
+  slug        String  @unique @db.VarChar(200)
+  description String  @db.Text
+  rules       String? @db.Text
+  bannerUrl   String? @db.VarChar(500)
+
+  status            HackathonStatus            @default(DRAFT)
+  participationType HackathonParticipationType @default(INDIVIDUAL)
+  maxParticipants   Int?
+  minTeamSize       Int                        @default(1)
+  maxTeamSize       Int                        @default(1)
+
+  registrationOpensAt  DateTime
+  registrationClosesAt DateTime
+  startsAt             DateTime
+  endsAt               DateTime
+  submissionDeadline   DateTime
+
+  prizeDescription String?  @db.Text
+  prizePool        Decimal? @db.Decimal(12, 2)
+  currency         String?  @db.VarChar(3)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy    User         @relation("HackathonCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  registrations HackathonRegistration[]
+  teams         HackathonTeam[]
+  submissions   HackathonSubmission[]
+  judges        HackathonJudge[]
+  criteria      HackathonJudgingCriteria[]
+
+  @@index([organizationId, status])
+  @@index([status, registrationOpensAt, registrationClosesAt])
+  @@index([startsAt, endsAt])
+  @@map("hackathons")
+}
+
+model HackathonRegistration {
+  id          String @id @default(uuid()) @db.Uuid
+  hackathonId String @db.Uuid
+  userId      String @db.Uuid
+
+  status HackathonRegistrationStatus @default(REGISTERED)
+
+  registeredAt DateTime  @default(now())
+  confirmedAt  DateTime?
+  withdrawnAt  DateTime?
+
+  hackathon Hackathon @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  teamMembership HackathonTeamMember?
+  submission     HackathonSubmission?
+
+  @@unique([hackathonId, userId])
+  @@index([hackathonId, status])
+  @@index([userId, registeredAt])
+  @@map("hackathon_registrations")
+}
+
+model HackathonTeam {
+  id          String @id @default(uuid()) @db.Uuid
+  hackathonId String @db.Uuid
+
+  name        String  @db.VarChar(120)
+  slug        String  @db.VarChar(140)
+  description String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hackathon  Hackathon             @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  members    HackathonTeamMember[]
+  submission HackathonSubmission?
+
+  @@unique([hackathonId, slug])
+  @@index([hackathonId])
+  @@map("hackathon_teams")
+}
+
+model HackathonTeamMember {
+  id             String @id @default(uuid()) @db.Uuid
+  teamId         String @db.Uuid
+  registrationId String @unique @db.Uuid
+
+  role   HackathonTeamMemberRole   @default(MEMBER)
+  status HackathonTeamMemberStatus @default(INVITED)
+
+  joinedAt  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  team         HackathonTeam         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  registration HackathonRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, status])
+  @@map("hackathon_team_members")
+}
+
+model HackathonSubmission {
+  id             String  @id @default(uuid()) @db.Uuid
+  hackathonId    String  @db.Uuid
+  registrationId String? @unique @db.Uuid
+  teamId         String? @unique @db.Uuid
+
+  title           String  @db.VarChar(180)
+  description     String  @db.Text
+  demoUrl         String? @db.VarChar(1000)
+  repositoryUrl   String? @db.VarChar(1000)
+  presentationUrl String? @db.VarChar(1000)
+
+  status HackathonSubmissionStatus @default(DRAFT)
+
+  submittedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  hackathon    Hackathon              @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  registration HackathonRegistration? @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  team         HackathonTeam?         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  scores HackathonScore[]
+
+  @@index([hackathonId, status])
+  @@map("hackathon_submissions")
+}
+
+model HackathonJudge {
+  id          String @id @default(uuid()) @db.Uuid
+  hackathonId String @db.Uuid
+  userId      String @db.Uuid
+
+  status HackathonJudgeStatus @default(INVITED)
+
+  invitedAt  DateTime  @default(now())
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  hackathon Hackathon @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  scores HackathonScore[]
+
+  @@unique([hackathonId, userId])
+  @@index([hackathonId, status])
+  @@map("hackathon_judges")
+}
+
+model HackathonJudgingCriteria {
+  id          String @id @default(uuid()) @db.Uuid
+  hackathonId String @db.Uuid
+
+  name        String  @db.VarChar(120)
+  description String? @db.Text
+  weight      Decimal @db.Decimal(5, 2)
+  maxScore    Decimal @default(100) @db.Decimal(8, 2)
+  position    Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  hackathon Hackathon        @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  scores    HackathonScore[]
+
+  @@unique([hackathonId, name])
+  @@index([hackathonId, position])
+  @@map("hackathon_judging_criteria")
+}
+
+model HackathonScore {
+  id           String @id @default(uuid()) @db.Uuid
+  judgeId      String @db.Uuid
+  submissionId String @db.Uuid
+  criteriaId   String @db.Uuid
+
+  score    Decimal              @db.Decimal(8, 2)
+  feedback String?              @db.Text
+  status   HackathonScoreStatus @default(DRAFT)
+
+  submittedAt DateTime?
+  lockedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  judge      HackathonJudge           @relation(fields: [judgeId], references: [id], onDelete: Cascade)
+  submission HackathonSubmission      @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  criteria   HackathonJudgingCriteria @relation(fields: [criteriaId], references: [id], onDelete: Cascade)
+
+  @@unique([judgeId, submissionId, criteriaId])
+  @@index([submissionId, status])
+  @@index([judgeId, status])
+  @@map("hackathon_scores")
+}
